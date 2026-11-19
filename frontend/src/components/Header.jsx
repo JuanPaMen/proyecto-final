@@ -86,9 +86,11 @@ function Header() {
           <i className="bi bi-cart3"></i> Carrito ({cantidadCarrito})
         </Link>
       </div>
-      <div className="admin">
-        <Link to="/admin">admin</Link>
-      </div>
+      {sessionStorage.getItem("adminToken") && (
+        <div className="admin">
+          <Link to="/admin">admin</Link>
+        </div>
+      )}
 
       <button
         className={abierto ? "menu-hamburguesa abierto" : "menu-hamburguesa"}
